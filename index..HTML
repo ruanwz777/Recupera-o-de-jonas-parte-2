@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Personagem Disney</title>
+    <style>
+        #resultado img {
+            width: 200px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Buscar Personagem da Disney</h2>
+
+    <input type="number" id="idPersonagem" placeholder="Digite o ID (ex: 1, 25, 154)">
+    <button onclick="buscarPersonagem()">Buscar Personagem</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function buscarPersonagem() {
+            const id = document.getElementById("idPersonagem").value;
+            const url = `https://api.disneyapi.dev/character/${id}`;
+            const resultado = document.getElementById("resultado");
+
+            // Limpa a div antes de exibir o novo resultado
+            resultado.innerHTML = "Carregando...";
+
+            fetch(url)
+                .then(resp => {
+                    if (!resp.ok) {
+                        throw new Error("ID inválido");
+                    }
+                    return resp.json();
+                })
+                .then(data => {
+                    resultado.innerHTML = `
+                        <h3>${data.data.name}</h3>
+                        <img src="${data.data.imageUrl}" alt="${data.data.name}">
+                    `;
+                })
+                .catch(() => {
+                    resultado.innerHTML = "<p>Personagem não encontrado.</p>";
+                });
+        }
+    </script>
+
+</body>
+</html>
